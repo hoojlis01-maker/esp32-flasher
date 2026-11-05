@@ -35,7 +35,21 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
   <h1>Nạp firmware ESP32</h1>
   <p class="sub">Nạp trực tiếp qua trình duyệt bằng cáp USB, không cần Arduino IDE hay thư viện.</p>
   <div class="grid">
-  <article class="card" data-bin="firmware/trung_tam_dieu_khien_v21_0.bin">
+  <article class="card" data-bin="trung_tam_dieu_khien_v22_1.bin">
+    <div class="meta"><span class="tag ">mới nhất</span><span class="chip">ESP32-S3</span></div>
+    <h2>Trung tâm điều khiển v22.1</h2>
+    <p>Điều khiển từ app điện thoại, bảo mật điều khiển (mã PIN, mật khẩu khôi phục), giữ Node 60 giây khi mất kết nối.</p>
+    <div class="act">
+      <esp-web-install-button manifest="manifest_trung_tam_dieu_khien_v22_1.json">
+        <button slot="activate" class="btn">Nạp firmware</button>
+        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
+        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
+      </esp-web-install-button>
+      <span class="miss" hidden>Chưa có file trung_tam_dieu_khien_v22_1.bin</span>
+    </div>
+    <small class="ver">v22.1</small>
+  </article>
+  <article class="card" data-bin="trung_tam_dieu_khien_v21_0.bin">
     <div class="meta"><span class="tag ">chuẩn</span><span class="chip">ESP32-S3</span></div>
     <h2>Trung tâm điều khiển v21.0</h2>
     <p>Bộ điều khiển trung tâm: màn ILI9341 cảm ứng, remote IR, BLE, trang web điện thoại.</p>
@@ -45,11 +59,11 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
         <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
         <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
       </esp-web-install-button>
-      <span class="miss" hidden>Chưa có file firmware/trung_tam_dieu_khien_v21_0.bin</span>
+      <span class="miss" hidden>Chưa có file trung_tam_dieu_khien_v21_0.bin</span>
     </div>
     <small class="ver">v21.0</small>
   </article>
-  <article class="card" data-bin="firmware/dieu_khien_thiet_bi_v21_0.bin">
+  <article class="card" data-bin="dieu_khien_thiet_bi_v21_0.bin">
     <div class="meta"><span class="tag ">chuẩn</span><span class="chip">ESP32-S3</span></div>
     <h2>Điều khiển thiết bị v21 (GPIO-NODE1)</h2>
     <p>Node giao diện 240x240, PIN 4821, failsafe 3 giây, kênh R1–R11 và máy bơm R4.</p>
@@ -59,11 +73,11 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
         <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
         <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
       </esp-web-install-button>
-      <span class="miss" hidden>Chưa có file firmware/dieu_khien_thiet_bi_v21_0.bin</span>
+      <span class="miss" hidden>Chưa có file dieu_khien_thiet_bi_v21_0.bin</span>
     </div>
     <small class="ver">v21.0</small>
   </article>
-  <article class="card" data-bin="firmware/dieu_khien_thiet_bi_man20.bin">
+  <article class="card" data-bin="dieu_khien_thiet_bi_man20.bin">
     <div class="meta"><span class="tag ">chuẩn</span><span class="chip">ESP32-S3</span></div>
     <h2>Điều khiển thiết bị màn 2.0" 320x240</h2>
     <p>Cùng logic node v21, giao diện giống hub (màn ST7789V 2.0").</p>
@@ -73,11 +87,11 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
         <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
         <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
       </esp-web-install-button>
-      <span class="miss" hidden>Chưa có file firmware/dieu_khien_thiet_bi_man20.bin</span>
+      <span class="miss" hidden>Chưa có file dieu_khien_thiet_bi_man20.bin</span>
     </div>
     <small class="ver">v21.0</small>
   </article>
-  <article class="card" data-bin="firmware/trung_tam_dieu_khien_v22_0.bin">
+  <article class="card" data-bin="trung_tam_dieu_khien_v22_0.bin">
     <div class="meta"><span class="tag beta">thử nghiệm</span><span class="chip">ESP32-S3</span></div>
     <h2>Trung tâm điều khiển v22 (SD, nhạc, ảnh)</h2>
     <p>Thẻ SD, nhạc MP3/WAV, thư viện ảnh, 3 đèn trạng thái qua PCF8575 (đổi chân so với v21). Thử nghiệm.</p>
@@ -87,11 +101,11 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
         <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
         <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
       </esp-web-install-button>
-      <span class="miss" hidden>Chưa có file firmware/trung_tam_dieu_khien_v22_0.bin</span>
+      <span class="miss" hidden>Chưa có file trung_tam_dieu_khien_v22_0.bin</span>
     </div>
     <small class="ver">v22.0</small>
   </article>
-  <article class="card" data-bin="firmware/trung_tam_dieu_khien_v23_0.bin">
+  <article class="card" data-bin="trung_tam_dieu_khien_v23_0.bin">
     <div class="meta"><span class="tag beta">thử nghiệm</span><span class="chip">ESP32-S3</span></div>
     <h2>Trung tâm điều khiển v23 (nhiều module)</h2>
     <p>Kết nối tối đa 3 module, có trang quản lý module. Thử nghiệm.</p>
@@ -101,11 +115,11 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
         <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
         <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
       </esp-web-install-button>
-      <span class="miss" hidden>Chưa có file firmware/trung_tam_dieu_khien_v23_0.bin</span>
+      <span class="miss" hidden>Chưa có file trung_tam_dieu_khien_v23_0.bin</span>
     </div>
     <small class="ver">v23.0</small>
   </article>
-  <article class="card" data-bin="firmware/dieu_khien_thiet_bi_v23_0.bin">
+  <article class="card" data-bin="dieu_khien_thiet_bi_v23_0.bin">
     <div class="meta"><span class="tag beta">thử nghiệm</span><span class="chip">ESP32-S3</span></div>
     <h2>Điều khiển thiết bị v23 (nhiều module)</h2>
     <p>Tên và PIN riêng, thời gian khóa an toàn dài hơn. Thử nghiệm.</p>
@@ -115,7 +129,7 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
         <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
         <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
       </esp-web-install-button>
-      <span class="miss" hidden>Chưa có file firmware/dieu_khien_thiet_bi_v23_0.bin</span>
+      <span class="miss" hidden>Chưa có file dieu_khien_thiet_bi_v23_0.bin</span>
     </div>
     <small class="ver">v23.0</small>
   </article>
@@ -134,7 +148,7 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
 </main>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
 <script>
-// Ẩn nút nếu chưa có file .bin tương ứng trong thư mục firmware/
+// Ẩn nút nếu chưa có file .bin tương ứng trong thư mục 
 document.querySelectorAll('.card').forEach(function(card){
   fetch(card.dataset.bin,{method:'HEAD'}).then(function(r){
     if(!r.ok) throw 0;

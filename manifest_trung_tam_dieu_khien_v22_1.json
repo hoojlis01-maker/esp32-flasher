@@ -1,0 +1,16 @@
+{
+  "name": "Trung tâm điều khiển v22.1 (bản mới nhất)",
+  "version": "v22.1",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "trung_tam_dieu_khien_v22_1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
