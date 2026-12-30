@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cài server nhạc YouTube - Hooj-Lis</title>
+<style>
+:root{--bg:#f4f6fa;--fg:#14202e;--mut:#5b6b7e;--card:#fff;--line:#d5dce6;--acc:#0a7cff;--acct:#fff;--ok:#12803c;--warn:#b45309;--beta:#8a5a00;--betabg:#fff1d6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e7eef9;--mut:#93a4bb;--card:#121c30;--line:#24324d;--acc:#4aa3ff;--acct:#04101f;--ok:#5ad287;--warn:#f6ad55;--beta:#ffd37a;--betabg:#3a2a08}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+main{max-width:880px;margin:0 auto}
+h1{font-size:1.7rem;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h2{font-size:1.1rem;margin:0}
+.card p{margin:0;color:var(--mut);font-size:.92rem;flex:1}
+.meta{display:flex;gap:6px;align-items:center}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ok)}
+.tag.beta{color:var(--beta);background:var(--betabg);padding:1px 7px;border-radius:6px}
+.chip{font-size:.72rem;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.btn{background:var(--acc);color:var(--acct);border:0;border-radius:8px;padding:10px 16px;font:600 .95rem system-ui;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.warn,.miss{color:var(--warn);font-size:.88rem}
+.ver{color:var(--mut)}
+.note{font-size:.88rem;font-weight:600;border-left:3px solid var(--acc);padding-left:8px}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+section.how{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+section.how h2{font-size:1.05rem;margin:0 0 8px}
+section.how ol{margin:0;padding-left:20px;display:grid;gap:4px}
+footer{margin-top:28px;color:var(--mut);font-size:.85rem}
+
+pre{white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.85rem}
+section.how p{margin:6px 0}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Cài server nhạc YouTube</h1>
+<p class="sub">Dùng điện thoại Android làm server cho Smart Music. Điện thoại và mạch phải chung một Wi-Fi. <a href="./">← Về trang nạp</a></p>
+<section class="how"><h2>1. Cài Termux</h2><p>Tải <b>Termux</b> từ <a href="https://f-droid.org/packages/com.termux/">F-Droid</a> (không dùng bản trên CH Play, bản đó cũ). Mở Termux.</p></section>
+<section class="how"><h2>2. Cài chương trình cần thiết</h2><p>Chép lệnh, dán vào Termux, bấm Enter. Chờ vài phút.</p><pre>pkg update -y && pkg install -y python ffmpeg nodejs curl && pip install -U "yt-dlp[default]"</pre><button class="btn cp">Chép lệnh</button></section>
+<section class="how"><h2>3. Tải server bản mới nhất và chạy</h2><pre>curl -fLo ~/ytserver.py https://hoojlis01-maker.github.io/esp32-flasher/ytserver.py && termux-wake-lock && python ~/ytserver.py</pre><button class="btn cp">Chép lệnh</button><p>Màn hình hiện dòng <b>MA MAY CHU</b> kèm 10 ký tự. Ghi lại mã này.</p></section>
+<section class="how"><h2>4. Nhập mã vào mạch</h2><p><b>Smart Music online v2 (bo cam):</b> Cài đặt → Web cài đặt, mở địa chỉ hiện trên màn bằng điện thoại, nhập mã 6 số, điền <b>Mã máy chủ YouTube</b> rồi lưu.</p><p><b>Smart Music v1:</b> mở trang web của máy, mục <b>Máy chủ nhạc (YouTube)</b>, điền mã rồi bấm Lưu máy chủ.</p><p>Ô địa chỉ máy chủ <b>để trống</b>, mạch tự tìm.</p></section>
+<section class="how"><h2>5. Tự chạy khi mở Termux (dán một lần)</h2><pre>echo 'termux-wake-lock; pgrep -f ytserver >/dev/null || python ~/ytserver.py' >> ~/.bashrc</pre><button class="btn cp">Chép lệnh</button><p>Trong cài đặt pin của điện thoại, tắt tối ưu pin cho Termux để server không bị tắt ngầm.</p></section>
+<section class="how"><h2>Cập nhật khi YouTube lỗi hoặc có bản mới</h2><pre>pkill -f ytserver; pip install -U "yt-dlp[default]" && curl -fLo ~/ytserver.py https://hoojlis01-maker.github.io/esp32-flasher/ytserver.py && python ~/ytserver.py</pre><button class="btn cp">Chép lệnh</button><p>Mã máy chủ giữ nguyên sau khi cập nhật.</p></section>
+<footer>Hooj-Lis · lập trình, thiết kế code và giữ bản quyền các dự án ESP32.</footer>
+</main>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.previousElementSibling;
+    navigator.clipboard.writeText(t.textContent).then(function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép lệnh'},1500)},function(){
+      var r=document.createRange(); r.selectNodeContents(t); getSelection().removeAllRanges(); getSelection().addRange(r);
+    });
+  });
+});
+</script>
+</body>
+</html>
