@@ -87,15 +87,17 @@ figcaption{color:var(--mut);font-size:.88rem;margin-top:4px}
 <script>
 var pinsTim=[['so_do_dau_day_bo_tim.png','Đấu màn hình cảm ứng và loa. Trước khi hàn, kiểm tra lại nút nào trên bo là GPIO 40, nút nào là GPIO 39.'],
   ['so_do_cau_ds3231_aht_ir.png','Câu thêm DS3231, AHT10 và mắt hồng ngoại.']];
+var pinsV1=[['so_do_v1_es3c28p.png','Bo ES3C28P: cảm biến, mắt hồng ngoại, còi, pin, loa và 3 dây sang DevKit. Đấu theo tên chân in cạnh cổng.'],
+  ['so_do_v1_devkit.png','DevKit V1: trạm phát WiFi, thiết bị, LED 8 số, quang trở. Giá trị điện trở là gợi ý.']];
 var BOARDS=[
  {name:'ESP32-S3 (AI) · Bo tím XH-S3E-AI',chip:'ESP32-S3',fw:[
   {name:'Smart Music online v2 + Xiaozhi · TFT 2.8" ILI9341 cảm ứng',support:'Hỗ trợ: bo tím XH-S3E-AI (N16R8), màn ILI9341 2.8" cảm ứng.',pics:pinsTim,
    ver:[['v2','manifest_bo_cam_xiaozhi.json','bo_cam_xiaozhi.bin','Trợ lý Xiaozhi, YouTube, radio, đồng hồ, remote hồng ngoại.']]}]},
  {name:'ESP32-S3 · ES3C28P (màn 2.8" liền bo)',chip:'ESP32-S3',fw:[
-  {name:'Smart Music v1',support:'Hỗ trợ: chỉ bo ES3C28P. Kết hợp DevKit V1 để nối loa Bluetooth.',
+  {name:'Smart Music v1',support:'Hỗ trợ: chỉ bo ES3C28P. Kết hợp DevKit V1 để nối loa Bluetooth.',pics:pinsV1,
    ver:[['t8.25','manifest_smart_music_t8_25.json','smart_music_t8_25.bin','Máy nghe nhạc màn cảm ứng.']]}]},
  {name:'ESP32 · DevKit V1',chip:'ESP32',fw:[
-  {name:'Loa Bluetooth cho Smart Music v1',support:'Hỗ trợ: DevKit V1 (ESP32 thường), đi cùng bo ES3C28P.',
+  {name:'Loa Bluetooth cho Smart Music v1',support:'Hỗ trợ: DevKit V1 (ESP32 thường), đi cùng bo ES3C28P.',pics:pinsV1,
    ver:[['t8.25','manifest_smart_music_devkit.json','smart_music_devkit.bin','Phát loa Bluetooth, LED 8 số, điều khiển thiết bị.']]}]},
  {name:'ESP32-S3 · Trung tâm điều khiển',chip:'ESP32-S3',fw:[
   {name:'Trung tâm điều khiển',support:'',
