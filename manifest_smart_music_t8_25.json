@@ -1,0 +1,16 @@
+{
+  "name": "Smart Music t8.25",
+  "version": "t8.25",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "smart_music_t8_25.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

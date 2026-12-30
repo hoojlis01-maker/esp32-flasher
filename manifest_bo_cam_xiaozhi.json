@@ -1,0 +1,16 @@
+{
+  "name": "Smart Music online v2 (bo cam)",
+  "version": "v2",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "bo_cam_xiaozhi.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
