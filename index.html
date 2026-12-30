@@ -24,117 +24,113 @@ h1{font-size:1.7rem;margin:0 0 4px;text-wrap:balance}
 .btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .warn,.miss{color:var(--warn);font-size:.88rem}
 .ver{color:var(--mut)}
+.note{font-size:.88rem;font-weight:600;border-left:3px solid var(--acc);padding-left:8px}
 select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 section.how{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 section.how h2{font-size:1.05rem;margin:0 0 8px}
 section.how ol{margin:0;padding-left:20px;display:grid;gap:4px}
 footer{margin-top:28px;color:var(--mut);font-size:.85rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+nav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.steps label{display:grid;gap:6px;font-weight:700;min-width:0}
+.steps select{width:100%;min-height:44px}
+#info{margin-top:16px}
+#pics{display:grid;gap:12px}
+#pics figure{margin:0}
+#pics img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{color:var(--mut);font-size:.88rem;margin-top:4px}
+.act .btn{min-width:200px;min-height:46px}
 </style>
 </head>
 <body>
 <main>
-  <h1>Nạp firmware ESP32</h1>
-  <p class="sub">Nạp trực tiếp qua trình duyệt bằng cáp USB, không cần Arduino IDE hay thư viện.</p>
-  <div class="grid">
-  <article class="card">
-    <div class="meta"><span class="chip">ESP32-S3</span></div>
-    <h2>Smart Music online v2 (bo cam)</h2>
-    <p>Trợ lý xiaozhi, YouTube, radio, đồng hồ, remote hồng ngoại. Bo XH-S3E, màn 2.8" cảm ứng.</p>
-    <label class="ver">Phiên bản <select><option value="manifest_bo_cam_xiaozhi.json" data-bin="bo_cam_xiaozhi.bin" data-desc="Trợ lý xiaozhi, YouTube, radio, đồng hồ, remote hồng ngoại. Bo XH-S3E, màn 2.8&quot; cảm ứng.">v2</option></select></label>
-    <div class="act">
-      <esp-web-install-button manifest="manifest_bo_cam_xiaozhi.json">
-        <button slot="activate" class="btn">Nạp firmware</button>
-        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
-        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
-      </esp-web-install-button>
-      <span class="miss" hidden></span>
-    </div>
-  </article>
-  <article class="card">
-    <div class="meta"><span class="chip">ESP32-S3</span></div>
-    <h2>Smart Music (ES3C28P)</h2>
-    <p>Máy nghe nhạc màn cảm ứng cho bo ES3C28P.</p>
-    <label class="ver">Phiên bản <select><option value="manifest_smart_music_t8_25.json" data-bin="smart_music_t8_25.bin" data-desc="Máy nghe nhạc màn cảm ứng cho bo ES3C28P.">t8.25</option></select></label>
-    <div class="act">
-      <esp-web-install-button manifest="manifest_smart_music_t8_25.json">
-        <button slot="activate" class="btn">Nạp firmware</button>
-        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
-        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
-      </esp-web-install-button>
-      <span class="miss" hidden></span>
-    </div>
-  </article>
-  <article class="card">
-    <div class="meta"><span class="chip">ESP32-S3</span></div>
-    <h2>Trung tâm điều khiển</h2>
-    <p>Điều khiển từ app điện thoại, bảo mật điều khiển (mã PIN, mật khẩu khôi phục), giữ Node 60 giây khi mất kết nối.</p>
-    <label class="ver">Phiên bản <select><option value="manifest_trung_tam_dieu_khien_v22_1.json" data-bin="trung_tam_dieu_khien_v22_1.bin" data-desc="Điều khiển từ app điện thoại, bảo mật điều khiển (mã PIN, mật khẩu khôi phục), giữ Node 60 giây khi mất kết nối.">v22.1</option><option value="manifest_trung_tam_dieu_khien_v23_0.json" data-bin="trung_tam_dieu_khien_v23_0.bin" data-desc="Kết nối tối đa 3 module, có trang quản lý module. Thử nghiệm.">v23.0 (thử nghiệm)</option><option value="manifest_trung_tam_dieu_khien_v22_0.json" data-bin="trung_tam_dieu_khien_v22_0.bin" data-desc="Thẻ SD, nhạc MP3/WAV, thư viện ảnh, 3 đèn trạng thái qua PCF8575 (đổi chân so với v21). Thử nghiệm.">v22.0 (thử nghiệm)</option><option value="manifest_trung_tam_dieu_khien_v21_0.json" data-bin="trung_tam_dieu_khien_v21_0.bin" data-desc="Bộ điều khiển trung tâm: màn ILI9341 cảm ứng, remote IR, BLE, trang web điện thoại.">v21.0</option></select></label>
-    <div class="act">
-      <esp-web-install-button manifest="manifest_trung_tam_dieu_khien_v22_1.json">
-        <button slot="activate" class="btn">Nạp firmware</button>
-        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
-        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
-      </esp-web-install-button>
-      <span class="miss" hidden></span>
-    </div>
-  </article>
-  <article class="card">
-    <div class="meta"><span class="chip">ESP32-S3</span></div>
-    <h2>Điều khiển thiết bị (GPIO-NODE1)</h2>
-    <p>Node giao diện 240x240, PIN 4821, failsafe 3 giây, kênh R1–R11 và máy bơm R4.</p>
-    <label class="ver">Phiên bản <select><option value="manifest_dieu_khien_thiet_bi_v21_0.json" data-bin="dieu_khien_thiet_bi_v21_0.bin" data-desc="Node giao diện 240x240, PIN 4821, failsafe 3 giây, kênh R1–R11 và máy bơm R4.">v21.0</option><option value="manifest_dieu_khien_thiet_bi_v23_0.json" data-bin="dieu_khien_thiet_bi_v23_0.bin" data-desc="Tên và PIN riêng, thời gian khóa an toàn dài hơn. Thử nghiệm.">v23.0 (thử nghiệm)</option></select></label>
-    <div class="act">
-      <esp-web-install-button manifest="manifest_dieu_khien_thiet_bi_v21_0.json">
-        <button slot="activate" class="btn">Nạp firmware</button>
-        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
-        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
-      </esp-web-install-button>
-      <span class="miss" hidden></span>
-    </div>
-  </article>
-  <article class="card">
-    <div class="meta"><span class="chip">ESP32-S3</span></div>
-    <h2>Điều khiển thiết bị màn 2.0" 320x240</h2>
-    <p>Cùng logic node v21, giao diện giống hub (màn ST7789V 2.0").</p>
-    <label class="ver">Phiên bản <select><option value="manifest_dieu_khien_thiet_bi_man20.json" data-bin="dieu_khien_thiet_bi_man20.bin" data-desc="Cùng logic node v21, giao diện giống hub (màn ST7789V 2.0&quot;).">v21.0</option></select></label>
-    <div class="act">
-      <esp-web-install-button manifest="manifest_dieu_khien_thiet_bi_man20.json">
-        <button slot="activate" class="btn">Nạp firmware</button>
-        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
-        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
-      </esp-web-install-button>
-      <span class="miss" hidden></span>
-    </div>
-  </article>
+  <h1>Hooj-Lis · Nạp firmware ESP32</h1>
+  <p class="sub">Chatbot AI Xiaozhi, Smart Music và điều khiển thiết bị. Nạp trực tiếp bằng cáp USB.</p>
+  <nav>
+    <a href="#nap">Nạp firmware</a><a href="#pics">Sơ đồ chân</a>
+    <a href="huong_dan_server.html">Cài server nhạc</a><a href="mailto:hoojlis@gmail.com">Liên hệ</a>
+  </nav>
+  <div class="steps" id="nap">
+    <label>1. Chọn bo<select id="board"></select></label>
+    <label>2. Chọn firmware<select id="fw"></select></label>
+    <label>3. Phiên bản<select id="ver"></select></label>
   </div>
+  <article class="card" id="info">
+    <div class="meta"><span class="chip" id="chip"></span></div>
+    <h2 id="name"></h2>
+    <div class="note" id="support"></div>
+    <p id="desc"></p>
+    <div class="act">
+      <esp-web-install-button>
+        <button slot="activate" class="btn">Kết nối và nạp</button>
+        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
+        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
+      </esp-web-install-button>
+      <span class="miss" hidden></span>
+    </div>
+  </article>
+  <section class="how" id="pics"></section>
   <section class="how">
     <h2>Cách nạp</h2>
     <ol>
-      <li>Mở trang này bằng Chrome hoặc Edge (máy tính, hoặc Android có cáp OTG).</li>
-      <li>Cắm ESP32 vào máy bằng cáp USB có truyền dữ liệu.</li>
-      <li>Bấm <b>Nạp firmware</b> ở bản cần nạp, chọn cổng COM của mạch rồi bấm Cài đặt.</li>
-      <li>Nếu không thấy cổng hoặc nạp lỗi: giữ nút BOOT, bấm RESET một lần, thả BOOT rồi thử lại.</li>
-      <li>Sau khi nạp xong, bấm RESET mạch. Cài đặt đã lưu (WiFi, PIN) được giữ lại.</li>
+      <li>Mở trang bằng Chrome hoặc Edge trên máy tính.</li>
+      <li>Cắm mạch bằng cáp USB có truyền dữ liệu (bo tím dùng cổng USB-C trên bo).</li>
+      <li>Chọn bo, firmware, bấm <b>Kết nối và nạp</b>, chọn cổng COM rồi bấm Cài đặt.</li>
+      <li>Không thấy cổng hoặc nạp lỗi: giữ BOOT, bấm RESET một lần, thả BOOT rồi thử lại.</li>
+      <li>Nạp xong bấm RESET. <b>Nạp bằng cáp sẽ xoá Wi-Fi và cài đặt đã lưu.</b></li>
     </ol>
   </section>
   <footer>Hooj-Lis · lập trình, thiết kế code và giữ bản quyền các dự án ESP32.</footer>
 </main>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
 <script>
-// Mỗi bo một ô: chọn phiên bản, ẩn nút nếu chưa có file .bin
-document.querySelectorAll('.card').forEach(function(card){
-  var sel=card.querySelector('select'), b=card.querySelector('esp-web-install-button'), miss=card.querySelector('.miss');
-  function show(){
-    var o=sel.options[sel.selectedIndex], bin=o.dataset.bin;
-    card.querySelector('p').textContent=o.dataset.desc;
-    b.setAttribute('manifest',o.value); b.manifest=o.value; b.hidden=false; miss.hidden=true;
-    fetch(bin,{method:'HEAD'}).then(function(r){ if(!r.ok) throw 0; }).catch(function(){
-      if(sel.options[sel.selectedIndex]!==o) return;
-      b.hidden=true; miss.textContent='Chưa có file '+bin; miss.hidden=false;
-    });
-  }
-  sel.addEventListener('change',show); show();
-});
+var pinsTim=[['so_do_dau_day_bo_tim.png','Đấu màn hình cảm ứng và loa. Trước khi hàn, kiểm tra lại nút nào trên bo là GPIO 40, nút nào là GPIO 39.'],
+  ['so_do_cau_ds3231_aht_ir.png','Câu thêm DS3231, AHT10 và mắt hồng ngoại.']];
+var BOARDS=[
+ {name:'ESP32-S3 (AI) · Bo tím XH-S3E-AI',chip:'ESP32-S3',fw:[
+  {name:'Smart Music online v2 + Xiaozhi · TFT 2.8" ILI9341 cảm ứng',support:'Hỗ trợ: bo tím XH-S3E-AI (N16R8), màn ILI9341 2.8" cảm ứng.',pics:pinsTim,
+   ver:[['v2','manifest_bo_cam_xiaozhi.json','bo_cam_xiaozhi.bin','Trợ lý Xiaozhi, YouTube, radio, đồng hồ, remote hồng ngoại.']]}]},
+ {name:'ESP32-S3 · ES3C28P (màn 2.8" liền bo)',chip:'ESP32-S3',fw:[
+  {name:'Smart Music v1',support:'Hỗ trợ: chỉ bo ES3C28P. Kết hợp DevKit V1 để nối loa Bluetooth.',
+   ver:[['t8.25','manifest_smart_music_t8_25.json','smart_music_t8_25.bin','Máy nghe nhạc màn cảm ứng.']]}]},
+ {name:'ESP32 · DevKit V1',chip:'ESP32',fw:[
+  {name:'Loa Bluetooth cho Smart Music v1',support:'Hỗ trợ: DevKit V1 (ESP32 thường), đi cùng bo ES3C28P.',
+   ver:[['t8.25','manifest_smart_music_devkit.json','smart_music_devkit.bin','Phát loa Bluetooth, LED 8 số, điều khiển thiết bị.']]}]},
+ {name:'ESP32-S3 · Trung tâm điều khiển',chip:'ESP32-S3',fw:[
+  {name:'Trung tâm điều khiển',support:'',
+   ver:[['v22.1','manifest_trung_tam_dieu_khien_v22_1.json','trung_tam_dieu_khien_v22_1.bin','Điều khiển từ app điện thoại, mã PIN, giữ Node 60 giây khi mất kết nối.'],
+        ['v22.0 (thử nghiệm)','manifest_trung_tam_dieu_khien_v22_0.json','trung_tam_dieu_khien_v22_0.bin','Thẻ SD, nhạc MP3/WAV, thư viện ảnh. Đổi chân so với v21.']]}]}
+];
+function $(id){return document.getElementById(id)}
+var board=$('board'),fw=$('fw'),ver=$('ver'),btn=document.querySelector('esp-web-install-button'),miss=document.querySelector('.miss');
+function fill(sel,list){sel.textContent='';list.forEach(function(t,i){sel.add(new Option(t,i))})}
+function cur(){return BOARDS[board.value].fw[fw.value]}
+function showVer(){
+  var v=cur().ver[ver.value];
+  $('desc').textContent=v[3];
+  btn.setAttribute('manifest',v[1]);btn.manifest=v[1];btn.hidden=false;miss.hidden=true;
+  fetch(v[2],{method:'HEAD'}).then(function(r){if(!r.ok)throw 0}).catch(function(){
+    if(cur().ver[ver.value]!==v)return;
+    btn.hidden=true;miss.textContent='Chưa có file '+v[2];miss.hidden=false;
+  });
+}
+function showFw(){
+  var f=cur();
+  $('chip').textContent=BOARDS[board.value].chip;$('name').textContent=f.name;
+  $('support').textContent=f.support;$('support').hidden=!f.support;
+  fill(ver,f.ver.map(function(v){return v[0]}));
+  var p=$('pics');p.textContent='';p.hidden=!f.pics;
+  (f.pics||[]).forEach(function(x){
+    var g=document.createElement('figure'),a=document.createElement('a'),i=document.createElement('img'),c=document.createElement('figcaption');
+    a.href=x[0];a.target='_blank';i.src=x[0];i.alt=x[1];c.textContent=x[1]+' Bấm vào ảnh để phóng to.';
+    a.appendChild(i);g.appendChild(a);g.appendChild(c);p.appendChild(g);
+  });
+  showVer();
+}
+function showBoard(){fill(fw,BOARDS[board.value].fw.map(function(f){return f.name}));showFw()}
+fill(board,BOARDS.map(function(b){return b.name}));
+board.onchange=showBoard;fw.onchange=showFw;ver.onchange=showVer;showBoard();
 </script>
 </body>
 </html>
