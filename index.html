@@ -65,6 +65,20 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
     </div>
   </article>
   <article class="card">
+    <div class="meta"><span class="chip">ESP32</span></div>
+    <h2>DevKit V1 của Smart Music</h2>
+    <p>Bo DevKit V1 đi kèm Smart Music: phát loa Bluetooth, LED 8 số, điều khiển thiết bị.</p>
+    <label class="ver">Phiên bản <select><option value="manifest_smart_music_devkit.json" data-bin="smart_music_devkit.bin" data-desc="Bo DevKit V1 đi kèm Smart Music: phát loa Bluetooth, LED 8 số, điều khiển thiết bị.">t8.25</option></select></label>
+    <div class="act">
+      <esp-web-install-button manifest="manifest_smart_music_devkit.json">
+        <button slot="activate" class="btn">Nạp firmware</button>
+        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
+        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
+      </esp-web-install-button>
+      <span class="miss" hidden></span>
+    </div>
+  </article>
+  <article class="card">
     <div class="meta"><span class="chip">ESP32-S3</span></div>
     <h2>Trung tâm điều khiển</h2>
     <p>Điều khiển từ app điện thoại, bảo mật điều khiển (mã PIN, mật khẩu khôi phục), giữ Node 60 giây khi mất kết nối.</p>

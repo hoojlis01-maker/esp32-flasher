@@ -1,0 +1,16 @@
+{
+  "name": "DevKit cầu Bluetooth (Smart Music)",
+  "version": "t8.25",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "smart_music_devkit.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
