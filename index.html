@@ -24,6 +24,7 @@ h1{font-size:1.7rem;margin:0 0 4px;text-wrap:balance}
 .btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .warn,.miss{color:var(--warn);font-size:.88rem}
 .ver{color:var(--mut)}
+.note{font-size:.88rem;font-weight:600;border-left:3px solid var(--acc);padding-left:8px}
 select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 section.how{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 section.how h2{font-size:1.05rem;margin:0 0 8px}
@@ -39,6 +40,7 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
   <article class="card">
     <div class="meta"><span class="chip">ESP32-S3</span></div>
     <h2>Smart Music online v2 (bo cam)</h2>
+    <div class="note">Hỗ trợ: Chỉ hỗ trợ bo XH-S3E (N16R8), màn ILI9341 2.8" cảm ứng.</div>
     <p>Trợ lý xiaozhi, YouTube, radio, đồng hồ, remote hồng ngoại. Bo XH-S3E, màn 2.8" cảm ứng.</p>
     <label class="ver">Phiên bản <select><option value="manifest_bo_cam_xiaozhi.json" data-bin="bo_cam_xiaozhi.bin" data-desc="Trợ lý xiaozhi, YouTube, radio, đồng hồ, remote hồng ngoại. Bo XH-S3E, màn 2.8&quot; cảm ứng.">v2</option></select></label>
     <div class="act">
@@ -52,7 +54,8 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
   </article>
   <article class="card">
     <div class="meta"><span class="chip">ESP32-S3</span></div>
-    <h2>Smart Music (ES3C28P)</h2>
+    <h2>Smart Music v1 (ES3C28P)</h2>
+    <div class="note">Hỗ trợ: Chỉ hỗ trợ bo ES3C28P. Kết hợp với DevKit V1 để nối loa Bluetooth.</div>
     <p>Máy nghe nhạc màn cảm ứng cho bo ES3C28P.</p>
     <label class="ver">Phiên bản <select><option value="manifest_smart_music_t8_25.json" data-bin="smart_music_t8_25.bin" data-desc="Máy nghe nhạc màn cảm ứng cho bo ES3C28P.">t8.25</option></select></label>
     <div class="act">
@@ -66,7 +69,8 @@ footer{margin-top:28px;color:var(--mut);font-size:.85rem}
   </article>
   <article class="card">
     <div class="meta"><span class="chip">ESP32</span></div>
-    <h2>DevKit V1 của Smart Music</h2>
+    <h2>DevKit V1 của Smart Music v1</h2>
+    <div class="note">Hỗ trợ: Chỉ nạp cho DevKit V1 (ESP32 thường), đi cùng bo ES3C28P để nối loa Bluetooth.</div>
     <p>Bo DevKit V1 đi kèm Smart Music: phát loa Bluetooth, LED 8 số, điều khiển thiết bị.</p>
     <label class="ver">Phiên bản <select><option value="manifest_smart_music_devkit.json" data-bin="smart_music_devkit.bin" data-desc="Bo DevKit V1 đi kèm Smart Music: phát loa Bluetooth, LED 8 số, điều khiển thiết bị.">t8.25</option></select></label>
     <div class="act">
