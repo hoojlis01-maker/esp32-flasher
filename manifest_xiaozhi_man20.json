@@ -1,0 +1,8 @@
+{
+  "name": "Smart Music online v2 (S3 N16R8, màn 2.0\")",
+  "version": "v1.0.0",
+  "new_install_prompt_erase": false,
+  "builds": [
+    { "chipFamily": "ESP32-S3", "parts": [ { "path": "xiaozhi_man20.bin", "offset": 0 } ] }
+  ]
+}
