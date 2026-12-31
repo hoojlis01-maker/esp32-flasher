@@ -91,6 +91,7 @@ var pinsTim=[['so_do_chan_gpio.png','Sơ đồ chân GPIO của bo tím: chân �
 var pinsMan20=[['so_do_s3_man20.png','ESP32-S3 N16R8 + màn 2.0": màn hình, mic, loa, 3 nút. Thêm DS3231 + AHT10 thì câu SDA 8, SCL 9.']];
 var pinsV1=[['so_do_v1_es3c28p.png','Bo ES3C28P: cảm biến, mắt hồng ngoại, còi, pin, loa và 3 dây sang DevKit. Đấu theo tên chân in cạnh cổng.'],
   ['so_do_v1_devkit.png','DevKit V1: trạm phát WiFi, thiết bị, LED 8 số, quang trở. Giá trị điện trở là gợi ý.']];
+var pinsDen=[['so_do_den_mcp.png','ESP32-S3 N16R8: relay IN1-IN4 vào IO4-IO7, OLED SDA 8, SCL 9, nút − 21, OK 47, + 45.']];
 var BOARDS=[
  {name:'ESP32-S3 (AI) · Bo tím XH-S3E-AI',chip:'ESP32-S3',fw:[
   {name:'Smart Music online v2 + Xiaozhi · TFT 2.8" ILI9341 cảm ứng',support:'Hỗ trợ: bo tím XH-S3E-AI (N16R8), màn ILI9341 2.8" cảm ứng.',pics:pinsTim,
@@ -98,6 +99,9 @@ var BOARDS=[
  {name:'ESP32-S3 N16R8 (bo thường) + màn 2.0"',chip:'ESP32-S3',fw:[
   {name:'Smart Music online v2 + Xiaozhi · TFT 2.0" ST7789, 3 nút',support:'Màn: SCL 21, SDA 47, RST 45, DC 40, CS 41. Mic: WS 4, SCK 5, SD 6. Loa: DIN 7, BCLK 15, LRC 16. Nút (nối GND): Lên 38, OK 39, Xuống 42. BOOT gọi AI.',pics:pinsMan20,
    ver:[['v1.0.0','manifest_xiaozhi_man20.json','xiaozhi_man20.bin','Trợ lý Xiaozhi, YouTube, radio, đồng hồ. Cần ESP32-S3 N16R8. Cổng USB này không nạp được thì thử cổng còn lại.']]}]},
+ {name:'ESP32-S3 N16R8 (bo thường) + 4 relay + OLED',chip:'ESP32-S3',fw:[
+  {name:'Điều khiển thiết bị qua xiaozhi AI S3',support:'Cần: ESP32-S3 N16R8, module 4 relay (jumper H), OLED 0.96" I2C, 3 nút. Nguồn 5V 2A.',pics:pinsDen,
+   ver:[['v1.0','manifest_den_mcp_s3.json','den_mcp_s3.bin','Ra lệnh cho chatbot Xiaozhi để bật tắt 4 thiết bị. Nạp xong, nối Wi-Fi DEN-S3 (mật khẩu 12345678), mở 192.168.4.1, nhập Wi-Fi nhà và địa chỉ MCP lấy ở xiaozhi.me.']]}]},
  {name:'ESP32-S3 · ES3C28P (màn 2.8" liền bo)',chip:'ESP32-S3',fw:[
   {name:'Smart Music v1',support:'Hỗ trợ: chỉ bo ES3C28P. Kết hợp DevKit V1 để nối loa Bluetooth.',pics:pinsV1,
    ver:[['t8.25','manifest_smart_music_t8_25.json','smart_music_t8_25.bin','Máy nghe nhạc màn cảm ứng.']]}]},

@@ -1,0 +1,16 @@
+{
+  "name": "Điều khiển thiết bị qua xiaozhi AI S3",
+  "version": "v1.0",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "den_mcp_s3.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
