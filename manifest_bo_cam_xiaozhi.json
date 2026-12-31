@@ -1,6 +1,6 @@
 {
   "name": "Smart Music online v2 (bo tím XH-S3E-AI)",
-  "version": "v2",
+  "version": "v3",
   "new_install_prompt_erase": false,
   "builds": [
     {
