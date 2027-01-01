@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Trạm Vũ Trụ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1020;color:#e8eefc;font:16px system-ui,sans-serif}
+  main{max-width:520px;margin:0 auto;padding:14px}
+  h1{font-size:20px;margin:4px 0 12px}
+  button,select{font:inherit;color:inherit;border:0;border-radius:14px;background:#1c2540}
+  button{padding:14px;cursor:pointer}
+  button:disabled{opacity:.45}
+  #noi{width:100%;background:#2563eb;font-size:18px;font-weight:700}
+  #bao{min-height:22px;margin:8px 2px;color:#9fb0d8}
+  .the{background:#141b33;border-radius:18px;padding:14px;margin-bottom:12px}
+  #gio{font-size:56px;font-weight:700;text-align:center;line-height:1}
+  #ngay{text-align:center;color:#9fb0d8;margin-top:4px}
+  .o{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .o>div{background:#1c2540;border-radius:14px;padding:10px}
+  .o small{color:#9fb0d8;display:block}
+  .o b{font-size:20px}
+  #tb button{min-height:78px;font-weight:700}
+  #tb button.bat{background:#15803d}
+  #tb small{display:block;font-weight:400;opacity:.8;margin-top:4px}
+  h2{font-size:16px;margin:0 0 10px}
+  .chon{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chon button{padding:8px 12px;font-size:14px}
+  .chon button.bat{background:#2563eb}
+  select{padding:10px}
+</style>
+</head>
+<body>
+<main>
+  <h1>🛰️ Trạm Vũ Trụ</h1>
+  <button id="noi">Kết nối Bluetooth</button>
+  <div id="bao">Đứng gần trạm rồi bấm nút trên.</div>
+
+  <div class="the"><div id="gio">--:--</div><div id="ngay">chưa có dữ liệu</div></div>
+
+  <div class="the o">
+    <div><small>Nhiệt độ phòng</small><b id="nhiet">--</b></div>
+    <div><small>Độ ẩm</small><b id="am">--</b></div>
+    <div><small>Wi-Fi của trạm</small><b id="wifi">--</b></div>
+    <div><small>Xiaozhi AI</small><b id="ai">--</b></div>
+    <div><small>Cảm biến 1</small><b id="ng0">--</b></div>
+    <div><small>Cảm biến 2</small><b id="ng1">--</b></div>
+  </div>
+
+  <div class="the">
+    <h2>Thiết bị</h2>
+    <div class="o" id="tb" style="background:none;padding:0"></div>
+    <div class="o" style="margin-top:10px">
+      <button id="batHet">Bật tất cả</button>
+      <button id="tatHet">Tắt tất cả</button>
+    </div>
+  </div>
+
+  <div id="cb"></div>
+</main>
+<script>
+const DV = '7e2a0001-5b1d-4c6f-9a3e-2d8f4b6c1a00';
+const TT = '7e2a0002-5b1d-4c6f-9a3e-2d8f4b6c1a00';
+const LENH = '7e2a0003-5b1d-4c6f-9a3e-2d8f4b6c1a00';
+const TEN = ['Đèn 1','Đèn 2','Đèn 3','Đèn 4','Quạt khách','Quạt bếp','Trang trí'];
+const GIU = [10,20,30,60,120,180,300,600];
+const $ = id => document.getElementById(id);
+let may, chuTT, chuLenh, s, hen, hang = Promise.resolve();
+
+// Bluetooth chỉ làm một việc một lúc: xếp hàng
+const xep = viec => (hang = hang.catch(() => {}).then(viec));
+
+function bao(t) { $('bao').textContent = t; }
+function moNut(mo) { document.querySelectorAll('#tb button,#batHet,#tatHet,#cb button,#cb select').forEach(e => e.disabled = !mo); }
+
+// giao diện
+TEN.forEach((ten, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = ten + '<small>--</small>';
+  b.onclick = () => s && gui([1, i + 1, (s.den >> i) & 1 ? 0 : 1]);
+  $('tb').appendChild(b);
+});
+$('batHet').onclick = () => gui([1, 0, 1]);
+$('tatHet').onclick = () => gui([1, 0, 0]);
+[0, 1].forEach(k => {
+  const d = document.createElement('div');
+  d.className = 'the';
+  d.innerHTML = `<h2>Cảm biến ${k + 1}</h2><div class="chon"><button class="td">Tự động</button></div>
+    <div>Bật thiết bị:</div><div class="chon ds"></div>
+    <label>Giữ sáng <select></select></label>`;
+  d.querySelector('.td').onclick = () => suaCb(k, c => c.tu ^= 1);
+  TEN.forEach((ten, i) => {
+    const b = document.createElement('button');
+    b.textContent = ten;
+    b.onclick = () => suaCb(k, c => c.den ^= 1 << i);
+    d.querySelector('.ds').appendChild(b);
+  });
+  d.querySelector('select').onchange = e => suaCb(k, c => c.giu = +e.target.value);
+  $('cb').appendChild(d);
+});
+moNut(false);
+
+function suaCb(k, sua) {
+  if (!s) return;
+  const c = { ...s.cb[k] };
+  sua(c);
+  gui([2, k + 1, c.tu, c.den, c.giu & 255, c.giu >> 8]);
+}
+
+function giai(v) {
+  const u = i => v.getUint8(i);
+  if (v.byteLength < 20 || u(0) !== 1) throw new Error('App và trạm khác phiên bản');
+  return {
+    den: u(1), tu: u(2), co: u(3), nhiet: v.getInt8(4), am: u(5),
+    gio: u(6), phut: u(7), ngay: u(8), thang: u(9), nam: 2000 + u(10), song: v.getInt8(11),
+    cb: [0, 1].map(k => ({ tu: u(12 + 4 * k), den: u(13 + 4 * k), giu: u(14 + 4 * k) | u(15 + 4 * k) << 8 }))
+  };
+}
+
+function ve() {
+  const p = n => String(n).padStart(2, '0');
+  const coGio = s.gio !== 255;
+  $('gio').textContent = coGio ? p(s.gio) + ':' + p(s.phut) : '--:--';
+  $('ngay').textContent = coGio ? `${p(s.ngay)}/${p(s.thang)}/${s.nam}` : 'trạm chưa có giờ';
+  $('nhiet').textContent = s.nhiet === 127 ? '--' : s.nhiet + '°C';
+  $('am').textContent = s.am === 255 ? '--' : s.am + '%';
+  $('wifi').textContent = !(s.co & 1) ? '❌ Mất' : !s.song ? '✅ Có' :
+    (s.song > -60 ? 'Mạnh' : s.song > -75 ? 'Vừa' : 'Yếu') + ` (${s.song})`;
+  $('ai').textContent = s.co & 2 ? '✅ Đã nối' : '❌ Chưa';
+  [0, 1].forEach(k => $('ng' + k).textContent = s.co & (4 << k) ? '🚶 Có người' : 'Yên');
+  [...$('tb').children].forEach((b, i) => {
+    const bat = (s.den >> i) & 1;
+    b.className = bat ? 'bat' : '';
+    b.querySelector('small').textContent = bat ? ((s.tu >> i) & 1 ? 'BẬT (cảm biến)' : 'BẬT') : 'TẮT';
+  });
+  [...$('cb').children].forEach((d, k) => {
+    const c = s.cb[k];
+    const td = d.querySelector('.td');
+    td.className = 'td' + (c.tu ? ' bat' : '');
+    td.textContent = 'Tự động: ' + (c.tu ? 'BẬT' : 'TẮT');
+    [...d.querySelector('.ds').children].forEach((b, i) => b.className = (c.den >> i) & 1 ? 'bat' : '');
+    const o = d.querySelector('select');
+    if (document.activeElement !== o) {
+      const muc = GIU.includes(c.giu) ? GIU : [...GIU, c.giu].sort((a, b) => a - b);
+      o.innerHTML = muc.map(g => `<option value="${g}">${g < 60 || g % 60 ? g + ' giây' : g / 60 + ' phút'}</option>`).join('');
+      o.value = c.giu;
+    }
+  });
+}
+
+const doc = () => xep(async () => { s = giai(await chuTT.readValue()); ve(); });
+
+async function gui(byte) {
+  try {
+    await xep(() => chuLenh.writeValueWithResponse(new Uint8Array(byte)));
+    await doc();
+  } catch (e) { bao('Gửi lệnh không được, thử lại.'); }
+}
+
+async function vong() {
+  clearTimeout(hen);
+  if (!may || !may.gatt.connected) return;
+  try { await doc(); bao('Đã kết nối ' + may.name); moNut(true); }
+  catch (e) { bao('Đang chờ ghép đôi: nhập mã 6 số trên màn trạm…'); }
+  hen = setTimeout(vong, 1500);
+}
+
+async function ketNoi() {
+  bao('Đang kết nối…');
+  const g = await may.gatt.connect();
+  const dv = await g.getPrimaryService(DV);
+  chuTT = await dv.getCharacteristic(TT);
+  chuLenh = await dv.getCharacteristic(LENH);
+  hang = Promise.resolve();
+  vong();
+}
+
+function rot() {
+  clearTimeout(hen);
+  s = null;
+  moNut(false);
+  bao('Mất kết nối. Bấm nút để nối lại.');
+  $('noi').textContent = 'Kết nối lại';
+}
+
+$('noi').onclick = async () => {
+  if (!navigator.bluetooth) return bao('Trình duyệt này không có Bluetooth web. Hãy mở bằng Chrome trên Android, địa chỉ https.');
+  try {
+    if (may && may.gatt.connected) return;
+    may = await navigator.bluetooth.requestDevice({ filters: [{ services: [DV] }] });
+    may.addEventListener('gattserverdisconnected', rot);
+    await ketNoi();
+  } catch (e) { bao('Chưa kết nối được: ' + e.message); }
+};
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
