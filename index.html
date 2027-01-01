@@ -1,147 +1,203 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nạp firmware ESP32 - Hooj-Lis</title>
+<meta name="theme-color" content="#0b1020">
+<title>Trạm Vũ Trụ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#f4f6fa;--fg:#14202e;--mut:#5b6b7e;--card:#fff;--line:#d5dce6;--acc:#0a7cff;--acct:#fff;--ok:#12803c;--warn:#b45309;--beta:#8a5a00;--betabg:#fff1d6}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e7eef9;--mut:#93a4bb;--card:#121c30;--line:#24324d;--acc:#4aa3ff;--acct:#04101f;--ok:#5ad287;--warn:#f6ad55;--beta:#ffd37a;--betabg:#3a2a08}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
-main{max-width:880px;margin:0 auto}
-h1{font-size:1.7rem;margin:0 0 4px;text-wrap:balance}
-.sub{color:var(--mut);margin:0 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.card h2{font-size:1.1rem;margin:0}
-.card p{margin:0;color:var(--mut);font-size:.92rem;flex:1}
-.meta{display:flex;gap:6px;align-items:center}
-.tag{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ok)}
-.tag.beta{color:var(--beta);background:var(--betabg);padding:1px 7px;border-radius:6px}
-.chip{font-size:.72rem;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
-.btn{background:var(--acc);color:var(--acct);border:0;border-radius:8px;padding:10px 16px;font:600 .95rem system-ui;cursor:pointer}
-.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-.warn,.miss{color:var(--warn);font-size:.88rem}
-.ver{color:var(--mut)}
-.note{font-size:.88rem;font-weight:600;border-left:3px solid var(--acc);padding-left:8px}
-select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
-section.how{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-section.how h2{font-size:1.05rem;margin:0 0 8px}
-section.how ol{margin:0;padding-left:20px;display:grid;gap:4px}
-footer{margin-top:28px;color:var(--mut);font-size:.85rem}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-nav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.steps label{display:grid;gap:6px;font-weight:700;min-width:0}
-.steps select{width:100%;min-height:44px}
-#info{margin-top:16px}
-#pics{display:grid;gap:12px}
-#pics figure{margin:0}
-#pics img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
-figcaption{color:var(--mut);font-size:.88rem;margin-top:4px}
-.act .btn{min-width:200px;min-height:46px}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1020;color:#e8eefc;font:16px system-ui,sans-serif}
+  main{max-width:520px;margin:0 auto;padding:14px}
+  h1{font-size:20px;margin:4px 0 12px}
+  button,select{font:inherit;color:inherit;border:0;border-radius:14px;background:#1c2540}
+  button{padding:14px;cursor:pointer}
+  button:disabled{opacity:.45}
+  #noi{width:100%;background:#2563eb;font-size:18px;font-weight:700}
+  #bao{min-height:22px;margin:8px 2px;color:#9fb0d8}
+  .the{background:#141b33;border-radius:18px;padding:14px;margin-bottom:12px}
+  #gio{font-size:56px;font-weight:700;text-align:center;line-height:1}
+  #ngay{text-align:center;color:#9fb0d8;margin-top:4px}
+  .o{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .o>div{background:#1c2540;border-radius:14px;padding:10px}
+  .o small{color:#9fb0d8;display:block}
+  .o b{font-size:20px}
+  #tb button{min-height:78px;font-weight:700}
+  #tb button.bat{background:#15803d}
+  #tb small{display:block;font-weight:400;opacity:.8;margin-top:4px}
+  h2{font-size:16px;margin:0 0 10px}
+  .chon{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chon button{padding:8px 12px;font-size:14px}
+  .chon button.bat{background:#2563eb}
+  select{padding:10px}
 </style>
 </head>
 <body>
 <main>
-  <h1>Hooj-Lis · Nạp firmware ESP32</h1>
-  <p class="sub">Chatbot AI Xiaozhi, Smart Music và điều khiển thiết bị. Nạp trực tiếp bằng cáp USB.</p>
-  <nav>
-    <a href="#nap">Nạp firmware</a><a href="#pics">Sơ đồ chân</a>
-    <a href="huong_dan_server.html">Cài server nhạc</a><a href="mailto:hoojlis@gmail.com">Liên hệ</a>
-  </nav>
-  <div class="steps" id="nap">
-    <label>1. Chọn bo<select id="board"></select></label>
-    <label>2. Chọn firmware<select id="fw"></select></label>
-    <label>3. Phiên bản<select id="ver"></select></label>
+  <h1>🛰️ Trạm Vũ Trụ</h1>
+  <button id="noi">Kết nối Bluetooth</button>
+  <div id="bao">Đứng gần trạm rồi bấm nút trên.</div>
+
+  <div class="the"><div id="gio">--:--</div><div id="ngay">chưa có dữ liệu</div></div>
+
+  <div class="the o">
+    <div><small>Nhiệt độ phòng</small><b id="nhiet">--</b></div>
+    <div><small>Độ ẩm</small><b id="am">--</b></div>
+    <div><small>Wi-Fi của trạm</small><b id="wifi">--</b></div>
+    <div><small>Xiaozhi AI</small><b id="ai">--</b></div>
+    <div><small>Cảm biến 1</small><b id="ng0">--</b></div>
+    <div><small>Cảm biến 2</small><b id="ng1">--</b></div>
   </div>
-  <article class="card" id="info">
-    <div class="meta"><span class="chip" id="chip"></span></div>
-    <h2 id="name"></h2>
-    <div class="note" id="support"></div>
-    <p id="desc"></p>
-    <div class="act">
-      <esp-web-install-button>
-        <button slot="activate" class="btn">Kết nối và nạp</button>
-        <span slot="unsupported" class="warn">Trình duyệt không hỗ trợ. Dùng Chrome hoặc Edge trên máy tính.</span>
-        <span slot="not-allowed" class="warn">Cần mở trang bằng HTTPS.</span>
-      </esp-web-install-button>
-      <span class="miss" hidden></span>
+
+  <div class="the">
+    <h2>Thiết bị</h2>
+    <div class="o" id="tb" style="background:none;padding:0"></div>
+    <div class="o" style="margin-top:10px">
+      <button id="batHet">Bật tất cả</button>
+      <button id="tatHet">Tắt tất cả</button>
     </div>
-  </article>
-  <section class="how" id="pics"></section>
-  <section class="how">
-    <h2>Cách nạp</h2>
-    <ol>
-      <li>Mở trang bằng Chrome hoặc Edge trên máy tính.</li>
-      <li>Cắm mạch bằng cáp USB có truyền dữ liệu (bo tím dùng cổng USB-C trên bo).</li>
-      <li>Chọn bo, firmware, bấm <b>Kết nối và nạp</b>, chọn cổng COM rồi bấm Cài đặt.</li>
-      <li>Không thấy cổng hoặc nạp lỗi: giữ BOOT, bấm RESET một lần, thả BOOT rồi thử lại.</li>
-      <li>Nạp xong bấm RESET. <b>Nạp bằng cáp sẽ xoá Wi-Fi và cài đặt đã lưu.</b></li>
-    </ol>
-  </section>
-  <footer>Hooj-Lis · lập trình, thiết kế code và giữ bản quyền các dự án ESP32.</footer>
+  </div>
+
+  <div id="cb"></div>
 </main>
-<script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
 <script>
-var pinsTim=[['so_do_chan_gpio.png','Sơ đồ chân GPIO của bo tím: chân đang dùng, chân còn trống và chân không được dùng.'],['so_do_dau_day_bo_tim.png','Đấu màn hình cảm ứng và loa. Trước khi hàn, kiểm tra lại nút nào trên bo là GPIO 40, nút nào là GPIO 39.'],
-  ['so_do_cau_ds3231_aht_ir.png','Mở rộng (không bắt buộc): DS3231 giữ giờ, AHT10 đo nhiệt độ ẩm, mắt hồng ngoại ở IO21 để dùng remote. Không gắn thì chỉ thiếu chức năng đó.'],
-  ['so_do_the_nho.png','Mở rộng (không bắt buộc): thẻ nhớ microSD để nghe MP3 offline và xem ảnh. CS 10, SCK 11, MISO 12, MOSI 13.']];
-var pinsMan20=[['so_do_s3_man20.png','ESP32-S3 N16R8 + màn 2.0": màn hình, mic, loa, 3 nút. Thêm DS3231 + AHT10 thì câu SDA 8, SCL 9.']];
-var pinsV1=[['so_do_v1_es3c28p.png','Bo ES3C28P: cảm biến, mắt hồng ngoại, còi, pin, loa và 3 dây sang DevKit. Đấu theo tên chân in cạnh cổng.'],
-  ['so_do_v1_devkit.png','DevKit V1: trạm phát WiFi, thiết bị, LED 8 số, quang trở. Giá trị điện trở là gợi ý.']];
-var pinsDen=[['so_do_den_mcp.png','ESP32-S3 N16R8: relay IN1-IN4 vào IO4-IO7, OLED SDA 8, SCL 9, nút − 21, OK 47, + 45.']];
-var BOARDS=[
- {name:'ESP32-S3 (AI) · Bo tím XH-S3E-AI',chip:'ESP32-S3',fw:[
-  {name:'Smart Music online v2 + Xiaozhi · TFT 2.8" ILI9341 cảm ứng',support:'Hỗ trợ: bo tím XH-S3E-AI (N16R8), màn ILI9341 2.8" cảm ứng.',pics:pinsTim,
-   ver:[['v3','manifest_bo_cam_xiaozhi.json','bo_cam_xiaozhi.bin','Trợ lý Xiaozhi, YouTube, radio, đồng hồ, 4 ngôn ngữ. Module mở rộng (không bắt buộc): thẻ nhớ, DS3231, AHT10, remote hồng ngoại.']]}]},
- {name:'ESP32-S3 N16R8 (bo thường) + màn 2.0"',chip:'ESP32-S3',fw:[
-  {name:'Smart Music online v2 + Xiaozhi · TFT 2.0" ST7789, 3 nút',support:'Màn: SCL 21, SDA 47, RST 45, DC 40, CS 41. Mic: WS 4, SCK 5, SD 6. Loa: DIN 7, BCLK 15, LRC 16. Nút (nối GND): Lên 38, OK 39, Xuống 42. BOOT gọi AI.',pics:pinsMan20,
-   ver:[['v1.0.0','manifest_xiaozhi_man20.json','xiaozhi_man20.bin','Trợ lý Xiaozhi, YouTube, radio, đồng hồ. Cần ESP32-S3 N16R8. Cổng USB này không nạp được thì thử cổng còn lại.']]}]},
- {name:'ESP32-S3 N16R8 (bo thường) + 4 relay + OLED',chip:'ESP32-S3',fw:[
-  {name:'Điều khiển thiết bị qua xiaozhi AI S3',support:'Cần: ESP32-S3 N16R8, module 4 relay (jumper H), OLED 0.96" I2C, 3 nút. Nguồn 5V 2A.',pics:pinsDen,
-   ver:[['v1.0','manifest_den_mcp_s3.json','den_mcp_s3.bin','Ra lệnh cho chatbot Xiaozhi để bật tắt 4 thiết bị. Nạp xong, nối Wi-Fi DEN-S3 (mật khẩu 12345678), mở 192.168.4.1, nhập Wi-Fi nhà và địa chỉ MCP lấy ở xiaozhi.me.']]}]},
- {name:'ESP32-S3 · ES3C28P (màn 2.8" liền bo)',chip:'ESP32-S3',fw:[
-  {name:'Smart Music v1',support:'Hỗ trợ: chỉ bo ES3C28P. Kết hợp DevKit V1 để nối loa Bluetooth.',pics:pinsV1,
-   ver:[['t8.25','manifest_smart_music_t8_25.json','smart_music_t8_25.bin','Máy nghe nhạc màn cảm ứng.']]}]},
- {name:'ESP32 · DevKit V1',chip:'ESP32',fw:[
-  {name:'Loa Bluetooth cho Smart Music v1',support:'Hỗ trợ: DevKit V1 (ESP32 thường), đi cùng bo ES3C28P.',pics:pinsV1,
-   ver:[['t8.25','manifest_smart_music_devkit.json','smart_music_devkit.bin','Phát loa Bluetooth, LED 8 số, điều khiển thiết bị.']]}]},
- {name:'ESP32-S3 · Trung tâm điều khiển',chip:'ESP32-S3',fw:[
-  {name:'Trung tâm điều khiển',support:'',
-   ver:[['v22.1','manifest_trung_tam_dieu_khien_v22_1.json','trung_tam_dieu_khien_v22_1.bin','Điều khiển từ app điện thoại, mã PIN, giữ Node 60 giây khi mất kết nối.'],
-        ['v22.0 (thử nghiệm)','manifest_trung_tam_dieu_khien_v22_0.json','trung_tam_dieu_khien_v22_0.bin','Thẻ SD, nhạc MP3/WAV, thư viện ảnh. Đổi chân so với v21.']]}]}
-];
-function $(id){return document.getElementById(id)}
-var board=$('board'),fw=$('fw'),ver=$('ver'),btn=document.querySelector('esp-web-install-button'),miss=document.querySelector('.miss');
-function fill(sel,list){sel.textContent='';list.forEach(function(t,i){sel.add(new Option(t,i))})}
-function cur(){return BOARDS[board.value].fw[fw.value]}
-function showVer(){
-  var v=cur().ver[ver.value];
-  $('desc').textContent=v[3];
-  btn.setAttribute('manifest',v[1]);btn.manifest=v[1];btn.hidden=false;miss.hidden=true;
-  fetch(v[2],{method:'HEAD'}).then(function(r){if(!r.ok)throw 0}).catch(function(){
-    if(cur().ver[ver.value]!==v)return;
-    btn.hidden=true;miss.textContent='Chưa có file '+v[2];miss.hidden=false;
+const DV = '7e2a0001-5b1d-4c6f-9a3e-2d8f4b6c1a00';
+const TT = '7e2a0002-5b1d-4c6f-9a3e-2d8f4b6c1a00';
+const LENH = '7e2a0003-5b1d-4c6f-9a3e-2d8f4b6c1a00';
+const TEN = ['Đèn 1','Đèn 2','Đèn 3','Đèn 4','Quạt khách','Quạt bếp','Trang trí'];
+const GIU = [10,20,30,60,120,180,300,600];
+const $ = id => document.getElementById(id);
+let may, chuTT, chuLenh, s, hen, hang = Promise.resolve();
+
+// Bluetooth chỉ làm một việc một lúc: xếp hàng
+const xep = viec => (hang = hang.catch(() => {}).then(viec));
+
+function bao(t) { $('bao').textContent = t; }
+function moNut(mo) { document.querySelectorAll('#tb button,#batHet,#tatHet,#cb button,#cb select').forEach(e => e.disabled = !mo); }
+
+// giao diện
+TEN.forEach((ten, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = ten + '<small>--</small>';
+  b.onclick = () => s && gui([1, i + 1, (s.den >> i) & 1 ? 0 : 1]);
+  $('tb').appendChild(b);
+});
+$('batHet').onclick = () => gui([1, 0, 1]);
+$('tatHet').onclick = () => gui([1, 0, 0]);
+[0, 1].forEach(k => {
+  const d = document.createElement('div');
+  d.className = 'the';
+  d.innerHTML = `<h2>Cảm biến ${k + 1}</h2><div class="chon"><button class="td">Tự động</button></div>
+    <div>Bật thiết bị:</div><div class="chon ds"></div>
+    <label>Giữ sáng <select></select></label>`;
+  d.querySelector('.td').onclick = () => suaCb(k, c => c.tu ^= 1);
+  TEN.forEach((ten, i) => {
+    const b = document.createElement('button');
+    b.textContent = ten;
+    b.onclick = () => suaCb(k, c => c.den ^= 1 << i);
+    d.querySelector('.ds').appendChild(b);
+  });
+  d.querySelector('select').onchange = e => suaCb(k, c => c.giu = +e.target.value);
+  $('cb').appendChild(d);
+});
+moNut(false);
+
+function suaCb(k, sua) {
+  if (!s) return;
+  const c = { ...s.cb[k] };
+  sua(c);
+  gui([2, k + 1, c.tu, c.den, c.giu & 255, c.giu >> 8]);
+}
+
+function giai(v) {
+  const u = i => v.getUint8(i);
+  if (v.byteLength < 20 || u(0) !== 1) throw new Error('App và trạm khác phiên bản');
+  return {
+    den: u(1), tu: u(2), co: u(3), nhiet: v.getInt8(4), am: u(5),
+    gio: u(6), phut: u(7), ngay: u(8), thang: u(9), nam: 2000 + u(10), song: v.getInt8(11),
+    cb: [0, 1].map(k => ({ tu: u(12 + 4 * k), den: u(13 + 4 * k), giu: u(14 + 4 * k) | u(15 + 4 * k) << 8 }))
+  };
+}
+
+function ve() {
+  const p = n => String(n).padStart(2, '0');
+  const coGio = s.gio !== 255;
+  $('gio').textContent = coGio ? p(s.gio) + ':' + p(s.phut) : '--:--';
+  $('ngay').textContent = coGio ? `${p(s.ngay)}/${p(s.thang)}/${s.nam}` : 'trạm chưa có giờ';
+  $('nhiet').textContent = s.nhiet === 127 ? '--' : s.nhiet + '°C';
+  $('am').textContent = s.am === 255 ? '--' : s.am + '%';
+  $('wifi').textContent = !(s.co & 1) ? '❌ Mất' : !s.song ? '✅ Có' :
+    (s.song > -60 ? 'Mạnh' : s.song > -75 ? 'Vừa' : 'Yếu') + ` (${s.song})`;
+  $('ai').textContent = s.co & 2 ? '✅ Đã nối' : '❌ Chưa';
+  [0, 1].forEach(k => $('ng' + k).textContent = s.co & (4 << k) ? '🚶 Có người' : 'Yên');
+  [...$('tb').children].forEach((b, i) => {
+    const bat = (s.den >> i) & 1;
+    b.className = bat ? 'bat' : '';
+    b.querySelector('small').textContent = bat ? ((s.tu >> i) & 1 ? 'BẬT (cảm biến)' : 'BẬT') : 'TẮT';
+  });
+  [...$('cb').children].forEach((d, k) => {
+    const c = s.cb[k];
+    const td = d.querySelector('.td');
+    td.className = 'td' + (c.tu ? ' bat' : '');
+    td.textContent = 'Tự động: ' + (c.tu ? 'BẬT' : 'TẮT');
+    [...d.querySelector('.ds').children].forEach((b, i) => b.className = (c.den >> i) & 1 ? 'bat' : '');
+    const o = d.querySelector('select');
+    if (document.activeElement !== o) {
+      const muc = GIU.includes(c.giu) ? GIU : [...GIU, c.giu].sort((a, b) => a - b);
+      o.innerHTML = muc.map(g => `<option value="${g}">${g < 60 || g % 60 ? g + ' giây' : g / 60 + ' phút'}</option>`).join('');
+      o.value = c.giu;
+    }
   });
 }
-function showFw(){
-  var f=cur();
-  $('chip').textContent=BOARDS[board.value].chip;$('name').textContent=f.name;
-  $('support').textContent=f.support;$('support').hidden=!f.support;
-  fill(ver,f.ver.map(function(v){return v[0]}));
-  var p=$('pics');p.textContent='';p.hidden=!f.pics;
-  (f.pics||[]).forEach(function(x){
-    var g=document.createElement('figure'),a=document.createElement('a'),i=document.createElement('img'),c=document.createElement('figcaption');
-    a.href=x[0];a.target='_blank';i.src=x[0];i.alt=x[1];c.textContent=x[1]+' Bấm vào ảnh để phóng to.';
-    a.appendChild(i);g.appendChild(a);g.appendChild(c);p.appendChild(g);
-  });
-  showVer();
+
+const doc = () => xep(async () => { s = giai(await chuTT.readValue()); ve(); });
+
+async function gui(byte) {
+  try {
+    await xep(() => chuLenh.writeValueWithResponse(new Uint8Array(byte)));
+    await doc();
+  } catch (e) { bao('Gửi lệnh không được, thử lại.'); }
 }
-function showBoard(){fill(fw,BOARDS[board.value].fw.map(function(f){return f.name}));showFw()}
-fill(board,BOARDS.map(function(b){return b.name}));
-board.onchange=showBoard;fw.onchange=showFw;ver.onchange=showVer;showBoard();
+
+async function vong() {
+  clearTimeout(hen);
+  if (!may || !may.gatt.connected) return;
+  try { await doc(); bao('Đã kết nối ' + may.name); moNut(true); }
+  catch (e) { bao('Đang chờ ghép đôi: nhập mã 6 số trên màn trạm…'); }
+  hen = setTimeout(vong, 1500);
+}
+
+async function ketNoi() {
+  bao('Đang kết nối…');
+  const g = await may.gatt.connect();
+  const dv = await g.getPrimaryService(DV);
+  chuTT = await dv.getCharacteristic(TT);
+  chuLenh = await dv.getCharacteristic(LENH);
+  hang = Promise.resolve();
+  vong();
+}
+
+function rot() {
+  clearTimeout(hen);
+  s = null;
+  moNut(false);
+  bao('Mất kết nối. Bấm nút để nối lại.');
+  $('noi').textContent = 'Kết nối lại';
+}
+
+$('noi').onclick = async () => {
+  if (!navigator.bluetooth) return bao('Trình duyệt này không có Bluetooth web. Hãy mở bằng Chrome trên Android, địa chỉ https.');
+  try {
+    if (may && may.gatt.connected) return;
+    may = await navigator.bluetooth.requestDevice({ filters: [{ services: [DV] }] });
+    may.addEventListener('gattserverdisconnected', rot);
+    await ketNoi();
+  } catch (e) { bao('Chưa kết nối được: ' + e.message); }
+};
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
