@@ -1,0 +1,28 @@
+{
+ "name": "Smart Music t8.40",
+ "version": "t8.40",
+ "new_install_prompt_erase": true,
+ "builds": [
+  {
+   "chipFamily": "ESP32-S3",
+   "parts": [
+    {
+     "path": "smart_music_t8_40_boot.bin",
+     "offset": 0
+    },
+    {
+     "path": "smart_music_t8_40_part.bin",
+     "offset": 32768
+    },
+    {
+     "path": "smart_music_t8_40_ota.bin",
+     "offset": 57344
+    },
+    {
+     "path": "smart_music_t8_40.bin",
+     "offset": 65536
+    }
+   ]
+  }
+ ]
+}
