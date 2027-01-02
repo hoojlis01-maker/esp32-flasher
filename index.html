@@ -96,6 +96,9 @@ var BOARDS=[
  {name:'ESP32-S3 (AI) · Bo tím XH-S3E-AI',chip:'ESP32-S3',fw:[
   {name:'Smart Music online v2 + Xiaozhi · TFT 2.8" ILI9341 cảm ứng',support:'Hỗ trợ: bo tím XH-S3E-AI (N16R8), màn ILI9341 2.8" cảm ứng.',pics:pinsTim,
    ver:[['v3','manifest_bo_cam_xiaozhi.json','bo_cam_xiaozhi.bin','Trợ lý Xiaozhi, YouTube, radio, đồng hồ, 4 ngôn ngữ. Module mở rộng (không bắt buộc): thẻ nhớ, DS3231, AHT10, remote hồng ngoại.']]}]},
+ {name:'ESP32-S3 N16R8 (bo rời) + màn 2.8" cảm ứng',chip:'ESP32-S3',fw:[
+  {name:'Smart Music online v2 + Xiaozhi · linh kiện rời',support:'Cần: ESP32-S3 N16R8, màn ILI9341 2.8" cảm ứng. Màn: SCK 41, MOSI 42, T_DO 43, DC 44, CS 40, T_CS 39. Mic: 4, 5, 6. Loa: DIN 7, BCLK 15, LRC 16. Nạp và chạy bằng cổng USB, không dùng cổng UART. Sơ đồ bên dưới vẽ theo bo tím, số chân GPIO giống nhau.',pics:pinsTim,
+   ver:[['v3','manifest_bo_cam_xiaozhi.json','bo_cam_xiaozhi.bin','Trợ lý Xiaozhi AI, YouTube và nhạc online (tùy chọn, cần cài server riêng cho YouTube nhạc online), radio, thời tiết khu vực hiện tại, đồng hồ, ảnh nền tùy chọn, 4 ngôn ngữ hiển thị. Module mở rộng (không bắt buộc): thẻ nhớ SD, module thời gian DS3231, cảm biến nhiệt độ tại chỗ AHT10/20/21/30, nhận điều khiển remote hồng ngoại IR.']]}]},
  {name:'ESP32-S3 N16R8 (bo thường) + màn 2.0"',chip:'ESP32-S3',fw:[
   {name:'Smart Music online v2 + Xiaozhi · TFT 2.0" ST7789, 3 nút',support:'Màn: SCL 21, SDA 47, RST 45, DC 40, CS 41. Mic: WS 4, SCK 5, SD 6. Loa: DIN 7, BCLK 15, LRC 16. Nút (nối GND): Lên 38, OK 39, Xuống 42. BOOT gọi AI.',pics:pinsMan20,
    ver:[['v1.0.0','manifest_xiaozhi_man20.json','xiaozhi_man20.bin','Trợ lý Xiaozhi, YouTube, radio, đồng hồ. Cần ESP32-S3 N16R8. Cổng USB này không nạp được thì thử cổng còn lại.']]}]},
