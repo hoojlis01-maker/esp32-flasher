@@ -102,11 +102,13 @@ var BOARDS=[
  {name:'ESP32-S3 N16R8 (bo thường) + 4 relay + OLED',chip:'ESP32-S3',fw:[
   {name:'Điều khiển thiết bị qua xiaozhi AI S3',support:'Cần: ESP32-S3 N16R8, relay 4 kênh, thêm 2 kênh nếu dùng quạt (jumper H), OLED 0.96" I2C, 3 nút. Nguồn 5V 2A.',pics:pinsDen,
    app:'tram/',
-   ver:[['v2.0','manifest_den_mcp_s3_v2.json','den_mcp_s3_v2.bin','Đồng hồ trên OLED có Trái Đất quay, 7 thiết bị, 2 cảm biến chuyển động, nhiệt độ phòng, điều khiển khẩn cấp bằng Bluetooth (app Trạm Vũ Trụ, Chrome Android). Nạp xong, nối Wi-Fi DEN-S3 (mật khẩu 12345678), mở 192.168.4.1, nhập Wi-Fi nhà và địa chỉ MCP lấy ở xiaozhi.me.'],
+   ver:[['v3.0','manifest_den_mcp_s3_v3.json','den_mcp_s3_v3.bin','Đổi chân và đặt tên thiết bị trên trang cấu hình, làm trạm con cho Smart Music v1 (t8.40 trở lên trên trang này), đồng hồ OLED, cảm biến, điều khiển khẩn cấp.'],
+        ['v2.0','manifest_den_mcp_s3_v2.json','den_mcp_s3_v2.bin','Đồng hồ trên OLED có Trái Đất quay, 7 thiết bị, 2 cảm biến chuyển động, nhiệt độ phòng, điều khiển khẩn cấp bằng Bluetooth (app Trạm Vũ Trụ, Chrome Android). Nạp xong, nối Wi-Fi DEN-S3 (mật khẩu 12345678), mở 192.168.4.1, nhập Wi-Fi nhà và địa chỉ MCP lấy ở xiaozhi.me.'],
         ['v1.0','manifest_den_mcp_s3.json','den_mcp_s3.bin','Ra lệnh cho chatbot Xiaozhi để bật tắt 4 thiết bị. Nạp xong, nối Wi-Fi DEN-S3 (mật khẩu 12345678), mở 192.168.4.1, nhập Wi-Fi nhà và địa chỉ MCP lấy ở xiaozhi.me.']]}]},
  {name:'ESP32-S3 · ES3C28P (màn 2.8" liền bo)',chip:'ESP32-S3',fw:[
   {name:'Smart Music v1',support:'Hỗ trợ: chỉ bo ES3C28P. Kết hợp DevKit V1 để nối loa Bluetooth.',pics:pinsV1,
-   ver:[['t8.40','manifest_smart_music_t8_40.json','smart_music_t8_40.bin','Giao diện mới, chữ mịn, hình nền động và ảnh riêng, điều khiển bằng remote, web trên điện thoại.'],
+   ver:[['t8.41','manifest_smart_music_t8_41.json','smart_music_t8_41.bin','Thêm điều khiển từ xa qua internet (MQTT, cần tự tạo máy chủ) cùng trang nha.html.'],
+        ['t8.40','manifest_smart_music_t8_40.json','smart_music_t8_40.bin','Giao diện mới, chữ mịn, hình nền động và ảnh riêng, điều khiển bằng remote, web trên điện thoại.'],
         ['t8.25','manifest_smart_music_t8_25.json','smart_music_t8_25.bin','Máy nghe nhạc màn cảm ứng.']]}]},
  {name:'ESP32 · DevKit V1',chip:'ESP32',fw:[
   {name:'Loa Bluetooth cho Smart Music v1',support:'Hỗ trợ: DevKit V1 (ESP32 thường), đi cùng bo ES3C28P.',pics:pinsV1,
