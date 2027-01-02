@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhà tôi</title>
+<style>
+body{font-family:sans-serif;background:#0d1420;color:#eee;max-width:440px;margin:auto;padding:16px}
+h2{margin:4px 0 10px}input,button{width:100%;box-sizing:border-box;font-size:17px;padding:13px;margin:6px 0;border-radius:12px;border:0}
+button{background:#1e5b8f;color:#fff}#luoi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#luoi button{min-height:74px;margin:0}#luoi button.on{background:#14823c}button.tat{background:#8a2b2b}
+button:disabled{opacity:.45}button.x{background:#333;font-size:14px}p{color:#9fb}
+</style></head><body>
+<h2>🚀 Trạm vũ trụ</h2>
+<div id="dn" hidden>
+<input id="h" placeholder="Địa chỉ máy chủ (xxxx.emqxsl.com)" autocapitalize="off">
+<input id="u" placeholder="Tên tài khoản của bạn (không dấu)" autocapitalize="off">
+<input id="m" type="password" placeholder="Mật khẩu">
+<button onclick="vao()">Đăng nhập</button></div>
+<p id="tt"></p>
+<div id="nha" hidden>
+<div id="luoi"></div>
+<button class="x" onclick="thoat()">Đăng xuất</button></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+function $(i){return document.getElementById(i)}
+var c,cfg,s=null,song=false,cho=-1,hen;
+var TEN=['Đèn 1','Đèn 2','Đèn 3','Đèn 4','Quạt khách','Quạt bếp','Trang trí'];
+try{cfg=JSON.parse(localStorage.getItem('nha'))}catch(e){}
+function chu(t){$('tt').textContent=t}
+function vao(){
+  var h=$('h').value.trim().replace(/^[a-z]+:\/\//i,'').split(/[\/:]/)[0],u=$('u').value.trim(),m=$('m').value;
+  if(!h||!u||!m)return chu('Nhập đủ 3 ô');
+  if(/[\s+#\/]/.test(u))return chu('Tên tài khoản viết liền, không dấu');
+  cfg={h:h,u:u,m:m};noi();
+}
+function noi(){
+  $('dn').hidden=true;$('nha').hidden=false;chu('Đang nối máy chủ...');
+  if(typeof mqtt=='undefined')return chu('Không tải được thư viện, kiểm tra mạng rồi tải lại trang');
+  c=mqtt.connect('wss://'+cfg.h+':8084/mqtt',{username:cfg.u,password:cfg.m,clientId:'dt-'+Math.random().toString(16).slice(2,10),reconnectPeriod:5000,clean:true});
+  c.on('connect',function(){try{localStorage.setItem('nha',JSON.stringify(cfg))}catch(e){}c.subscribe(['nha/tt','nha/song']);ve()});
+  c.on('message',function(t,d){
+    d=d.toString();
+    if(t=='nha/song')song=d=='1';
+    else{try{s=JSON.parse(d)}catch(e){return}cho=-1}
+    ve();
+  });
+  c.on('error',function(e){
+    if(/not auth|bad user/i.test(e.message)){c.end(true);hienDN();chu('Sai tên hoặc mật khẩu')}
+    else chu('Lỗi: '+e.message);
+  });
+  c.on('close',function(){if(c.disconnecting)return;song=false;ve();chu('Mất kết nối máy chủ, đang thử lại...')});
+}
+function ve(){
+  var ok=c&&c.connected&&song&&s&&s.noi,g=$('luoi');
+  if(!c||!c.connected)chu('Đang nối máy chủ...');
+  else if(!song)chu('🔴 Bo mẹ đang mất mạng hoặc tắt');
+  else if(!s||!s.noi)chu('🟡 Bo mẹ chưa thấy trạm con');
+  else chu('🟢 '+(s.t!=127?'Phòng '+s.t+'°C  '+s.h+'%  ':'')+(s.ng?'Có người':'Yên')+(s.ai?'  · Bấm gần nhất: '+s.ai:''));
+  g.textContent='';
+  for(var i=0;i<8;i++){
+    var ten=i==7?'Tắt hết':(s&&s.n?s.n[i]:TEN[i]);if(!ten)continue;
+    var b=document.createElement('button'),bat=i<7&&s&&(s.tt>>i&1);
+    b.textContent=ten+(i<7?(bat?' · Bật':' · Tắt'):'');
+    b.className=i==7?'tat':bat?'on':'';
+    b.disabled=!ok||cho>=0;
+    b.onclick=(function(tb,v){return function(){gui(tb,v)}})(i==7?0:i+1,bat?0:1);
+    g.appendChild(b);
+  }
+}
+function gui(tb,v){
+  c.publish('nha/lenh/'+cfg.u,tb+' '+(tb?v:0),{qos:0,retain:false});
+  cho=tb;ve();clearTimeout(hen);hen=setTimeout(function(){if(cho>=0){cho=-1;ve()}},4000);
+}
+function hienDN(){$('dn').hidden=false;$('nha').hidden=true;if(cfg){$('h').value=cfg.h;$('u').value=cfg.u}}
+function thoat(){if(c)c.end(true);try{localStorage.removeItem('nha')}catch(e){}cfg=null;s=null;song=false;$('h').value=$('u').value=$('m').value='';chu('');hienDN()}
+if(cfg){noi()}else hienDN();
+</script></body></html>
